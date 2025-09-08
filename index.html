@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vivek Kumar Kashyap — Resume</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Oswald:wght@600;700&family=Source+Sans+3:wght@300;400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --accent: #5a6b72;
+      /* heading / name color */
+      --muted: #606868;
+      /* subhead color */
+      --rule: #d7d9da;
+      /* pale rule */
+      --dark: #222;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    /* Base content text */
+    .page {
+      font-size: 12px;
+      /* all normal text becomes 12px */
+      line-height: 1.5;
+      /* improve readability */
+    }
+
+    /* Section titles (SUMMARY, WORK HISTORY, etc.) */
+    .section__title {
+      font-size: 16px;
+      /* slightly bigger than content */
+      font-weight: 700;
+    }
+
+    /* Subheadings (Job titles, project titles, skill categories) */
+    .skill-sub,
+    .project-sub,
+    .section h3,
+    .section h4 {
+      font-size: 14px;
+      /* smaller than titles, bigger than body */
+      font-weight: 700;
+      color: #111;
+    }
+
+    /* Name at top */
+    .name {
+      font-size: 28px;
+      /* reduced to match smaller content */
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale
+    }
+
+
+    .page {
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 36px 56px;
+      font-family: 'Source Sans 3', system-ui, Arial, sans-serif;
+      color: var(--dark);
+
+      background: #fff;
+      /* card background */
+      border-radius: 12px;
+      /* rounded corners */
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      /* soft shadow */
+    }
+
+
+    /* big top pale band like sample */
+    .top-band {
+      height: 64px;
+      background: #eceff0;
+      border-left: 18px solid #ffffff;
+      border-right: 18px solid #ffffff;
+      margin: -36px -56px 18px
+    }
+
+    /* Name area */
+    header {
+      display: flex;
+      flex-direction: column
+    }
+
+    .name {
+      font-family: 'Oswald', sans-serif;
+      color: var(--accent);
+      font-size: 72px;
+      letter-spacing: 2px;
+      margin: 6px 0 8px
+    }
+
+    .thin-rule {
+      height: 2px;
+      background: #9aa6aa;
+      opacity: 0.9;
+      margin: 6px 0 28px
+    }
+
+    /* two-column layout */
+    .cols {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 46px;
+      align-items: start
+    }
+
+    /* Section title style matching sample */
+    .section {
+      margin-bottom: 22px
+    }
+
+    /* .section__title {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase
+    }
+
+    .section__title .bar {
+      height: 18px;
+      background: var(--rule);
+      flex: 0 0 260px;
+      border-radius: 2px
+    } */
+
+    .section__title {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .section__title .bar {
+      height: 18px;
+      background: var(--rule);
+      flex: 1;
+      /* <-- full stretch */
+      border-radius: 2px;
+    }
+
+    .section p,
+    .section ul,
+    .section li {
+      text-align: justify;
+      /* <-- justified text */
+    }
+
+
+    /* Body text */
+    p,
+    li,
+    dd,
+    dt {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #333
+    }
+
+    p {
+      margin: 10px 0 18px
+    }
+
+    ul {
+      margin: 10px 0 18px;
+      padding-left: 22px
+    }
+
+    li {
+      margin: 8px 0
+    }
+
+    /* Work title & meta */
+    .job-title {
+      font-weight: 700;
+      color: #111;
+      font-size: 18px
+    }
+
+    .job-meta {
+      font-weight: 600;
+      color: #222;
+      margin-top: 4px
+    }
+
+    .job-company {
+      font-weight: 700;
+      color: #111;
+      margin-top: 6px
+    }
+
+    /* subtle horizontal separators between big blocks */
+    .block-sep {
+      height: 2px;
+      background: #cfd6d6;
+      margin: 18px 0;
+      border-radius: 1px
+    }
+
+    /* Sidebar styles */
+    aside.sidebar {
+      border-left: 0;
+      padding-left: 0
+    }
+
+    .contact-item {
+      margin: 8px 0
+    }
+
+    aside h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 18px;
+      margin: 0 0 10px
+    }
+
+    .sidebar .label {
+      font-weight: 700
+    }
+
+    .sidebar a {
+      color: #0a66c2;
+      text-decoration: none
+    }
+
+    /* Skills blocks bold subheads like sample */
+    .skill-sub {
+      font-weight: 700;
+      color: #111;
+      margin-top: 10px
+    }
+
+    .skill-text {
+      margin-bottom: 10px;
+
+    }
+
+    /* Right column separators mimic sample thin lines */
+    .right-rule {
+      height: 2px;
+      background: #9aa6aa;
+      margin: 14px 0;
+      border-radius: 1px
+    }
+
+    /* Education formatting */
+    .edu-degree {
+      font-weight: 700
+    }
+
+    .edu-institute {
+      font-weight: 700;
+      margin-top: 6px
+    }
+
+    .edu-meta {
+      color: var(--muted);
+      margin-top: 6px
+    }
+
+    /* Certifications & awards - bullet list spacing wider like sample */
+    .cert-list li {
+      margin: 10px 0
+    }
+
+
+    .project {
+      margin-bottom: 14px;
+    }
+
+    .project-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: #111;
+    }
+
+    .project-sub {
+      font-weight: 700;
+      font-size: 16px;
+      color: #111;
+      margin-top: 12px;
+    }
+
+    .project-desc {
+      font-size: 15px;
+      color: #333;
+      margin-top: 4px;
+      padding-left: 14px;
+      /* indent under subheading */
+      text-align: justify;
+    }
+
+    /* responsive fallback */
+    @media (max-width:900px) {
+      .cols {
+        grid-template-columns: 1fr;
+        gap: 22px
+      }
+
+      .name {
+        font-size: 44px
+      }
+
+      .section__title .bar {
+        flex-basis: 160px
+      }
+
+    }
+
+    @media print {
+
+      html,
+      body {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        margin: 0;
+        padding: 0;
+      }
+
+      body * {
+        visibility: hidden;
+      }
+
+      .page,
+      .page * {
+        visibility: visible;
+      }
+
+      .page {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100% !important;
+        max-width: 1100px !important;
+        margin: 0 auto !important;
+        padding: 36px 56px !important;
+        background: #fff !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+
+      .cols {
+        display: grid !important;
+        grid-template-columns: 2fr 1fr !important;
+        /* force two-column layout */
+        gap: 46px !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <div class="top-band" aria-hidden="true"></div>
+
+    <header>
+      <div class="name">VIVEK KUMAR KASHYAP</div>
+      <div class="thin-rule" role="presentation"></div>
+    </header>
+
+    <div class="cols">
+      <!-- left column -->
+      <div>
+        <section class="section">
+          <div class="section__title"><span>Summary</span><span class="bar" aria-hidden="true"></span></div>
+          <p>Motivated Computer Science and Engineering student with a strong foundation in software development and a
+            passion for collaborative problem-solving. Eager to leverage technical skills and a commitment to continuous
+            learning to contribute to innovative projects that drive organizational growth. Proven ability to adapt
+            quickly to new technologies and work effectively within diverse teams. Dedicated to delivering high-quality
+            results while fostering a culture of creativity and collaboration.</p>
+          <div class="block-sep"></div>
+        </section>
+
+        <section class="section">
+          <div class="section__title"><span>Work History</span><span class="bar" aria-hidden="true"></span></div>
+
+          <div style="margin-top:12px">
+            <div class="job-title">Software Engineer Intern, <span style="font-weight:600">05/2024 to 06/2024</span>
+            </div>
+            <div class="job-company">Prashanti Balamandira Trust - Bengaluru, India</div>
+            <ul>
+              <li>Contributed to the development and optimization of software solutions supporting the Trust's
+                educational and community service initiatives.</li>
+              <li>Gained hands-on experience in full-stack development and problem-solving while working on real-world
+                applications.</li>
+              <li>Collaborated with the team to design and implement solutions that enhanced operational efficiency and
+                user experience.</li>
+            </ul>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="job-title">SDE Intern, <span style="font-weight:600">06/2022 to 11/2022</span></div>
+            <div class="job-company">Crimson Innovative Technologies - Hyderabad, India</div>
+            <ul>
+              <li>Assisted in the development of innovative software solutions, focusing on clean code practices and
+                efficient system design.</li>
+              <li>Worked on end-to-end project tasks, including coding, debugging, and testing of applications.</li>
+              <li>Collaborated with senior developers to understand client requirements and translate them into
+                technical solutions.</li>
+              <li>Strengthened skills in modern software development tools, frameworks, and best practices.</li>
+            </ul>
+          </div>
+
+          <div class="block-sep"></div>
+        </section>
+
+        <section class="section">
+          <div class="section__title"><span>Education</span><span class="bar" aria-hidden="true"></span></div>
+
+          <div style="margin-top:12px">
+            <div class="edu-degree">B. Tech, Computer Science And Engineering, <span style="font-weight:600">Expected in
+                05/2026</span></div>
+            <div class="edu-institute">VNR Vignana Jyothi Institute of Engineering And Technology - <span
+                style="font-weight:400;color:var(--muted)">Hyderabad, India</span></div>
+            <div class="edu-meta">CGPA - 8.82 / 10</div>
+          </div>
+
+          <div style="margin-top:14px">
+            <div class="edu-degree">Diploma, Computer Science And Engineering, <span
+                style="font-weight:600">04/2023</span></div>
+            <div class="edu-institute">Government Polytechnic - <span
+                style="font-weight:400;color:var(--muted)">Hyderabad, India</span></div>
+            <div class="edu-meta">CGPA - 9.7 / 10</div>
+          </div>
+
+          <div class="block-sep"></div>
+        </section>
+
+        <section class="section">
+          <div class="section__title"><span>Certifications</span><span class="bar" aria-hidden="true"></span></div>
+          <ul class="cert-list">
+            <li><a href="https://drive.google.com/file/d/1P6l5QUpj1HsewPl44dkfO63773tjLWf0/view" target="_blank"
+                rel="noreferrer">SQL and Relational Databases, IBM</a></li>
+            <li><a href="https://drive.google.com/file/d/1IcHE1OjJgIWwhKoymh__2Ht2Ex_ZqhR4/view" target="_blank"
+                rel="noreferrer">HTML5 - The Language, Infosys springboard</a></li>
+            <li><a href="https://drive.google.com/file/d/1BDf2ZL-F84ePkLA2gJPGhRlbq19Rq7HF/view" target="_blank"
+                rel="noreferrer">JavaScript, STP Computer Education</a></li>
+            <li><a
+                href="https://www.freecodecamp.org/certification/fcc9e5a8355-6761-4fef-8a31-83ce9425ff42/back-end-development-and-apis"
+                target="_blank" rel="noreferrer">Backend Development and APIs, freeCodeCamp</a></li>
+            <li><a href="https://drive.google.com/file/d/1j86gLSHaBMJWKYGtu_CiArEzwaaXzdVE/view" target="_blank"
+                rel="noreferrer">Java, Infosys springboard</a></li>
+            <li><a href="https://drive.google.com/file/d/1bAmyMUXz4zPfm-9EOgxCvzjuvgTi8Qp4/view" target="_blank"
+                rel="noreferrer">Python, Kaggle</a></li>
+          </ul>
+          <div class="block-sep"></div>
+        </section>
+
+        <section class="section">
+          <div class="section__title"><span>Awards &amp; Achievements</span><span class="bar" aria-hidden="true"></span>
+          </div>
+          <ul>
+            <li>TS ECET 2023 Rank: 58 (Integrated) &amp; 17 (Branch)</li>
+            <li>TS Polycet 2020 Rank: 450</li>
+            <li>Competed in campus-level Hackathons &amp; Webathons (VNRVJIET)</li>
+            <li>3rd Prize, District-Level Mathematics Talent Test</li>
+            <li>1st Prize, Mandal-Level Elocution Competition</li>
+            <li>District-Level Kabaddi Player</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- right column -->
+      <aside class="sidebar">
+        <section class="section">
+          <div class="section__title"><span>Contact</span><span class="bar" aria-hidden="true"></span></div>
+          <div class="contact-item"><span class="label">Phone:</span> +91 9511136461</div>
+          <div class="contact-item"><span class="label">Email:</span> <a
+              href="mailto:vivekkashyap043@gmail.com">vivekkashyap043@gmail.com</a></div>
+          <div class="contact-item"><span class="label">LinkedIn:</span> <a
+              href="https://www.linkedin.com/in/vivekkashyap043" target="_blank"
+              rel="noreferrer">linkedin.com/in/vivekkashyap043</a></div>
+          <div class="right-rule"></div>
+        </section>
+
+        <section class="section">
+          <div class="section__title"><span>Websites</span><span class="bar" aria-hidden="true"></span></div>
+          <ul>
+            <li><a href="https://github.com/Vivekkashyap043" target="_blank"
+                rel="noreferrer">https://github.com/Vivekkashyap043</a></li>
+            <li><a href="https://portfolio-hpjv.onrender.com" target="_blank"
+                rel="noreferrer">https://portfolio-hpjv.onrender.com</a></li>
+          </ul>
+          <div class="right-rule"></div>
+        </section>
+
+        <section class="section">
+          <div class="section__title"><span>Skills</span><span class="bar" aria-hidden="true"></span></div>
+
+          <div class="skill-sub">Programming Languages</div>
+          <div class="skill-text">C, C++, Java, Python, JavaScript, HTML, CSS</div>
+
+          <div class="skill-sub">Technologies/Frameworks</div>
+          <div class="skill-text">React.js, Node.js, Bootstrap, React-Native</div>
+
+          <div class="skill-sub">Databases</div>
+          <div class="skill-text">MySQL, Oracle, MongoDB</div>
+
+          <div class="skill-sub">Version Control</div>
+          <div class="skill-text">Git, GitHub</div>
+
+          <div class="right-rule"></div>
+        </section>
+        <section class="section">
+          <div class="section__title"><span>Projects</span><span class="bar" aria-hidden="true"></span></div>
+          <div class="project">
+            <div class="project-sub">LikhoG — Full-Stack Blog Application
+            </div>
+            <p class="project-desc">
+              <a href="https://github.com/Vivekkashyap043/likhog" target="_blank" rel="noreferrer">Project
+                Link</a><br />
+              Built a full-stack blog platform with <strong>React.js</strong> and <strong>Node.js</strong>, featuring
+              <strong>JWT authentication</strong>, email verification, and <strong>CRUD operations</strong> for
+              articles.
+              Enhanced engagement with <strong>comments, likes, and real-time analytics</strong>. Delivered a
+              <strong>responsive, mobile-first UI</strong> with password recovery and dynamic content updates,
+              showcasing
+              expertise in <strong>full-stack development</strong>, <strong>API design</strong>, and <strong>scalable
+                architecture</strong>.
+            </p>
+          </div>
+          <div class="project">
+            <div class="project-sub">Mini CRM Fullstack App
+            </div>
+            <p class="project-desc">
+              <a href="https://github.com/Vivekkashyap043/crm-app" target="_blank" rel="noreferrer">Project
+                Link</a><br />
+              Built a <strong>production-ready CRM</strong> using the <strong>MERN stack</strong>
+              (<strong>MongoDB, Express, React, Node.js</strong>) with <strong>JWT authentication</strong>,
+              customer and lead management, and an <strong>analytics dashboard</strong>.
+              Delivered a modern, responsive UI/UX with <strong>protected routes, error handling, and
+                real-world deployment practices</strong>. Deployed on <strong>Render</strong> as a single
+              service where the backend serves the frontend.
+            </p>
+          </div>
+          <div class="project">
+            <div class="project-sub">Student Service Centre — MERN Stack
+            </div>
+            <p class="project-desc">
+              <a href="https://github.com/Vivekkashyap043/student-service-centre" target="_blank"
+                rel="noreferrer">Project Link</a><br />
+              Engineered a <strong>MERN stack</strong> web portal to automate the college certificate request process,
+              eliminating manual workflows and reducing student wait times.
+              Designed an <strong>intuitive, responsive UI</strong> to ensure a seamless, error-free application
+              experience,
+              demonstrating skills in <strong>MongoDB, Express.js, React.js, and Node.js</strong>.
+            </p>
+          </div>
+          <div class="right-rule"></div>
+
+        </section>
+
+        <section class="section">
+          <div class="section__title"><span>Strengths</span><span class="bar" aria-hidden="true"></span></div>
+          <ul>
+            <li>Analytical &amp; Algorithmic Problem-Solving</li>
+            <li>Rapid Skill Acquisition &amp; Adaptability</li>
+            <li>Effective Time Management &amp; Prioritization</li>
+            <li>Team Collaboration &amp; Leadership</li>
+          </ul>
+        </section>
+
+
+      </aside>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:20px;">
+    <button id="downloadBtn" style="
+    background:#5a6b72;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:6px;
+    font-size:16px;
+    margin-bottom: 10px;
+    cursor:pointer;">
+      Download
+    </button>
+  </div>
+
+  <script>
+    document.getElementById("downloadBtn").addEventListener("click", function () {
+      window.print(); // Opens print dialog → user saves as PDF
+    });
+  </script>
+
+
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</body>
+
+</html>
